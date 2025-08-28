@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>架空IT株式会社</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==============================
+       共通リセット & 基本設定
+    ============================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background-color: #007BFF;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    /* ==============================
+       ヘッダー
+    ============================== */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav li a {
+      padding: 8px 0;
+      font-weight: 500;
+    }
+
+    /* ハンバーガーメニュー（スマホ） */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: #333;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        background: #fff;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        padding: 20px;
+        border: 1px solid #e0e0e0;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* ==============================
+       ヒーローセクション
+    ============================== */
+    .hero {
+      position: relative;
+      background: url('https://source.unsplash.com/1600x900/?office,technology') no-repeat center/cover;
+      color: #fff;
+      text-align: center;
+      padding: 150px 20px 100px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    /* ==============================
+       サービス紹介
+    ============================== */
+    .services {
+      padding: 80px 0;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 2rem;
+      margin-bottom: 50px;
+    }
+
+    .service-items {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .service-item {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 8px;
+      flex: 1 1 30%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .service-item img {
+      margin-bottom: 20px;
+      height: 80px;
+    }
+
+    .service-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+
+    /* ==============================
+       About / 会社情報抜粋
+    ============================== */
+    .about {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .about img {
+      width: 200px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
+
+    /* ==============================
+       News
+    ============================== */
+    .news {
+      padding: 80px 0;
+      background: #f9f9f9;
+    }
+
+    .news h2 {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2rem;
+    }
+
+    .news-items {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .news-item {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      flex: 1 1 30%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .news-item .date {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .news-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    /* ==============================
+       CTA
+    ============================== */
+    .cta {
+      background: #007BFF;
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .cta button {
+      font-size: 1.2rem;
+      padding: 15px 30px;
+    }
+
+    /* ==============================
+       Footer
+    ============================== */
+    footer {
+      background: #333;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    footer nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    footer nav ul li a {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* ==============================
+       レスポンシブ
+    ============================== */
+    @media (max-width: 1024px) {
+      .service-items, .news-items {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .service-item, .news-item {
+        flex: 1 1 80%;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">架空IT株式会社</div>
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ヒーロー -->
+  <section class="hero">
+    <div class="container">
+      <h1>テクノロジーで未来を創る</h1>
+      <p>私たちはシステム開発・Web制作・コンサルティングを通じて、企業の成長を支援します。</p>
+      <button>お問い合わせはこちら</button>
+    </div>
+  </section>
+
+  <!-- サービス -->
+  <section class="services">
+    <div class="container">
+      <h2>サービス紹介</h2>
+      <div class="service-items">
+        <div class="service-item">
+          <img src="https://source.unsplash.com/80x80/?coding" alt="システム開発">
+          <h3>システム開発</h3>
+          <p>企業の業務効率化や新規サービス構築をサポートします。</p>
+        </div>
+        <div class="service-item">
+          <img src="https://source.unsplash.com/80x80/?webdesign" alt="Web制作">
+          <h3>Web制作</h3>
+          <p>デザイン性と使いやすさを両立したWebサイトを提供します。</p>
+        </div>
+        <div class="service-item">
+          <img src="https://source.unsplash.com/80x80/?consulting" alt="コンサルティング">
+          <h3>コンサルティング</h3>
+          <p>経営課題やIT戦略に対して最適な提案を行います。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about">
+    <div class="container">
+      <h2>私たちについて</h2>
+      <img src="https://source.unsplash.com/200x200/?person" alt="代表">
+      <p>私たちは技術力と創造力で、お客様のビジネス価値向上を目指しています。</p>
+      <a href="#"><button>詳しくはこちら</button></a>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="news">
+    <div class="container">
+      <h2>最新ニュース</h2>
+      <div class="news-items">
+        <div class="news-item">
+          <div class="date">2025-08-01</div>
+          <h3>新サービス開始のお知らせ</h3>
+          <p>新しいクラウドサービスをリリースしました。</p>
+        </div>
+        <div class="news-item">
+          <div class="date">2025-07-15</div>
+          <h3>オフィス移転のお知らせ</h3>
+          <p>本社オフィスを渋谷に移転しました。</p>
+        </div>
+        <div class="news-item">
+          <div class="date">2025-06-30</div>
+          <h3>採用情報更新</h3>
+          <p>エンジニア・デザイナーの募集を開始しました。</p>
+        </div>
+      </div>
+      <a href="#"><button>すべて見る</button></a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>まずはお気軽にお問い合わせください</h2>
+      <button>お問い合わせはこちら</button>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <p>© 2025 架空IT株式会社</p>
+  </footer>
+
+  <script>
+    // ハンバーガーメニュー
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
